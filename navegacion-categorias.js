@@ -10,6 +10,42 @@
     const principal = document.querySelector('main');
     if (!principal) return;
 
+
+    /* ==========================================
+       ROLLOS COMO PRIMERA CATEGORÍA DEL MENÚ
+       ========================================== */
+
+    // Poner Rollos en el primer lugar del carrusel
+    const carrilCategorias = principal.querySelector(
+        '.barra-redisenada .carril-categorias'
+    );
+
+    const botonRollos = carrilCategorias?.querySelector(
+        'a[href="#rollos"]'
+    );
+
+    if (carrilCategorias && botonRollos) {
+        carrilCategorias.prepend(botonRollos);
+    }
+
+    // Poner la sección Rollos inmediatamente
+    // después de la barra de categorías
+    const portadaCategorias = principal.querySelector(
+        ':scope > section.categorias'
+    );
+
+    const seccionRollos = principal.querySelector(
+        ':scope > section#rollos'
+    );
+
+    if (portadaCategorias && seccionRollos) {
+        portadaCategorias.insertAdjacentElement(
+            'afterend',
+            seccionRollos
+        );
+    }
+
+
     // Secciones principales con identificador: Entradas, Arroces, Rollos, etc.
     const secciones = [...principal.querySelectorAll(':scope > section.menu[id]')];
     if (!secciones.length) return;
@@ -29,7 +65,7 @@
 
     const elegir = (id, desplazar = true) => {
       
-      const destino = mapa.get(id) || mapa.get('entradas') || { seccion: secciones[0], grupo: null };
+      const destino = mapa.get(id) || mapa.get('rollos') || { seccion: secciones[0], grupo: null };
       const { seccion, grupo } = destino;
 
       // Oculta solamente otros apartados del menú, no la portada, los modales ni el carrito.
@@ -142,7 +178,7 @@ gruposRollos.forEach((item) => {
     window.addEventListener('hashchange', elegirDesdeUrl);
     window.addEventListener('popstate', elegirDesdeUrl);
 
-    const inicial = extraerId(window.location) || 'entradas';
+    const inicial = extraerId(window.location) || 'rollos';
     elegir(inicial, Boolean(window.location.hash));
   };
 
@@ -207,26 +243,22 @@ gruposRollos.forEach((item) => {
             tituloRollos.insertAdjacentElement('afterend', submenu);
         }
 
-        // Mantener resaltada la categoría seleccionada
-        const actualizarActivos = () => {
-            const id = decodeURIComponent(location.hash.slice(1)) || 'entradas';
-            const seccion = document.getElementById(id)?.closest('section.menu[id]');
-            const principal = seccion?.id || 'entradas';
+        
+/* Actualizar únicamente las subcategorías de Rollos.
+   La categoría principal ya la controla elegir(). */
 
-            barra.querySelectorAll('.categoria-btn').forEach(enlace => {
-                enlace.classList.toggle(
-                    'active',
-                    enlace.getAttribute('href') === `#${principal}`
-                );
-            });
+const actualizarActivos = () => {
+    const id =
+        decodeURIComponent(location.hash.slice(1)) || 'rollos';
 
-            document.querySelectorAll('.submenu-rollos a').forEach(enlace => {
-                enlace.classList.toggle(
-                    'active',
-                    enlace.getAttribute('href') === `#${id}`
-                );
-            });
-        };
+    document.querySelectorAll('.submenu-rollos a').forEach(enlace => {
+        enlace.classList.toggle(
+            'active',
+            enlace.getAttribute('href') === `#${id}`
+        );
+    });
+};
+
 
         document.addEventListener('click', evento => {
             if (evento.target.closest('a[href^="#"]')) {

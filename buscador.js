@@ -187,26 +187,59 @@ document.addEventListener("DOMContentLoaded", function () {
 
             boton.append(info, precio);
 
-            boton.addEventListener("click", function () {
+            
+boton.addEventListener("click", function () {
 
-                cerrarBuscador();
+    const tarjeta = producto.tarjeta;
 
-                producto.tarjeta.scrollIntoView({
-                    behavior: "smooth",
-                    block: "center"
-                });
+    // Identificar a qué categoría pertenece el producto
+    const seccion = tarjeta.closest("section.menu[id]");
 
-                producto.tarjeta.classList.add(
+    cerrarBuscador();
+
+    // Activar primero la categoría correspondiente
+    if (seccion) {
+
+        const enlaceCategoria = [
+            ...document.querySelectorAll(
+                ".barra-redisenada .categoria-btn"
+            )
+        ].find(function (enlace) {
+
+            return enlace.getAttribute("href") ===
+                `#${seccion.id}`;
+
+        });
+
+        if (enlaceCategoria) {
+            enlaceCategoria.click();
+        }
+    }
+
+    // Esperar a que la categoría sea visible
+    requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+
+            // Llevar al cliente al producto exacto
+            tarjeta.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+            // Iluminar temporalmente el producto
+            tarjeta.classList.add("producto-encontrado");
+
+            setTimeout(function () {
+                tarjeta.classList.remove(
                     "producto-encontrado"
                 );
+            }, 2500);
 
-                setTimeout(function () {
-                    producto.tarjeta.classList.remove(
-                        "producto-encontrado"
-                    );
-                }, 2500);
+        });
+    });
 
-            });
+});
+
 
             resultados.appendChild(boton);
         });
