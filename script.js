@@ -963,6 +963,8 @@ const especialidadesBarra = [
         precio: 141,
         descripcion:
             "XF: Q. Philadelphia, mango, fresa, kiwi y salsa dulce. XD: Camarón empanizado."
+          
+
     },
 
     {
@@ -2575,6 +2577,7 @@ especialidadesBarra.splice(
         precio: 141,
         descripcion:
             "XF: Q. Philadelphia, mango, fresa, kiwi y salsa dulce. XD: Camarón empanizado.",
+            imagen: "img/Frutal-Sushi.jpg",
         esRollo: true
     },
 
@@ -2583,6 +2586,7 @@ especialidadesBarra.splice(
         precio: 149,
         descripcion:
             "XF: Q. Philadelphia, mango, salsa de tamarindo. XD: Camarón empanizado.",
+            imagen: "img/Mango.xtreme.jpg",
         esRollo: true
     },
 
@@ -8941,6 +8945,117 @@ document.addEventListener("DOMContentLoaded", () => {
     abrir?.addEventListener("click", () => ventana?.showModal());
     cerrar?.addEventListener("click", () => ventana?.close());
 });
+
+
+
+/* ==========================================
+   ANGUILA SUSHI - AMPLIAR FOTOGRAFÍAS
+   No modifica el botón de agregar
+   ========================================== */
+
+(function () {
+
+    const selector = ".producto-media img.producto-imagen";
+
+    let visor = null;
+
+    function abrirFotografia(foto) {
+
+        if (!foto.naturalWidth) return;
+
+        if (!visor) {
+
+            visor = document.createElement("dialog");
+            visor.className = "anguila-visor-foto";
+
+            visor.innerHTML = `
+                <button
+                    type="button"
+                    class="anguila-visor-cerrar"
+                    aria-label="Cerrar fotografía"
+                >×</button>
+
+                <img class="anguila-visor-imagen" alt="">
+
+                <p class="anguila-visor-nombre"></p>
+            `;
+
+            document.body.appendChild(visor);
+
+            visor.querySelector(".anguila-visor-cerrar")
+                .addEventListener("click", () => visor.close());
+
+            visor.addEventListener("click", (evento) => {
+                if (evento.target === visor) {
+                    visor.close();
+                }
+            });
+        }
+
+        const nombre =
+            foto.closest(".producto")
+                ?.querySelector(".producto-info h3")
+                ?.textContent.trim()
+            || foto.alt
+            || "Platillo";
+
+        const imagenGrande =
+            visor.querySelector(".anguila-visor-imagen");
+
+        imagenGrande.src = foto.currentSrc || foto.src;
+        imagenGrande.alt = nombre;
+
+        visor.querySelector(".anguila-visor-nombre")
+            .textContent = nombre;
+
+        visor.showModal();
+    }
+
+    // Solo las fotografías abren el visor.
+    document.addEventListener("click", function (evento) {
+
+        const foto = evento.target.closest(selector);
+
+        if (!foto) return;
+
+        evento.preventDefault();
+        evento.stopPropagation();
+
+        abrirFotografia(foto);
+
+    }, true);
+
+    // También funciona con teclado.
+    document.addEventListener("keydown", function (evento) {
+
+        if (
+            (evento.key === "Enter" || evento.key === " ") &&
+            evento.target.matches(selector)
+        ) {
+            evento.preventDefault();
+            abrirFotografia(evento.target);
+        }
+
+    });
+
+    function prepararFotos() {
+        document.querySelectorAll(selector).forEach((foto) => {
+            foto.tabIndex = 0;
+            foto.setAttribute("role", "button");
+            foto.setAttribute(
+                "aria-label",
+                "Ampliar fotografía de " + foto.alt
+            );
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", prepararFotos);
+    } else {
+        prepararFotos();
+    }
+
+})();
 
 // ======================================================
 // FIN DEL SCRIPT

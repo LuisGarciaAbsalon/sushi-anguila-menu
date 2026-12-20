@@ -82,23 +82,14 @@
       // Cuando se selecciona un subgrupo de Rollos, evita que aparezcan los siguientes.
       // Al seleccionar "Rollos" completo, se recuperan todos sus subgrupos.
       
+
+/* Mantener visibles todos los tipos de rollos
+   para navegar desplazándose hacia abajo. */
+
 gruposRollos.forEach((item) => {
-
-    if (
-        seccion === rollos &&
-        grupo &&
-        item !== grupo
-    ) {
-        item.style.setProperty(
-            "display",
-            "none",
-            "important"
-        );
-    } else {
-        item.style.removeProperty("display");
-    }
-
+    item.style.removeProperty("display");
 });
+
 
       
       // Seleccionar y centrar la categoría principal
@@ -145,13 +136,26 @@ gruposRollos.forEach((item) => {
       }
 
       // Sitúa al usuario en el encabezado del apartado, bajo la barra fija.
-      if (desplazar) {
-        requestAnimationFrame(() => {
-          seccion.style.scrollMarginTop = '78px';
-          seccion.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      
+if (desplazar) {
+    requestAnimationFrame(() => {
+
+        const objetivo =
+            seccion === rollos && grupo
+                ? grupo
+                : seccion;
+
+        objetivo.style.scrollMarginTop = "85px";
+
+        objetivo.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
         });
-      }
-    };
+
+    });
+}
+
+};
 
     const extraerId = (enlace) => {
       if (!enlace || !enlace.hash) return null;
@@ -244,20 +248,136 @@ gruposRollos.forEach((item) => {
         }
 
         
-/* Actualizar únicamente las subcategorías de Rollos.
-   La categoría principal ya la controla elegir(). */
+
+/* ==========================================
+   NAVEGACIÓN DINÁMICA DE SUBCATEGORÍAS
+   SOLO ROLLOS
+   ========================================== */
+
+const seccionRollos = document.getElementById("rollos");
+
+const barraRollos = seccionRollos?.querySelector(
+    ".submenu-rollos"
+);
+
+const grupos = seccionRollos
+    ? [...seccionRollos.querySelectorAll(
+        ":scope > .grupo-rollos"
+    )]
+    : [];
+
+let activoAnterior = null;
+let actualizacionPendiente = false;
+
+const marcarSubcategoria = (id) => {
+
+    if (!barraRollos || activoAnterior === id) return;
+
+    activoAnterior = id;
+
+    let botonActivo = null;
+
+    barraRollos.querySelectorAll("a").forEach((boton) => {
+
+        const activo =
+            boton.getAttribute("href") === `#${id}`;
+
+        boton.classList.toggle("active", activo);
+
+        if (activo) {
+            boton.setAttribute("aria-current", "true");
+            botonActivo = boton;
+        } else {
+            boton.removeAttribute("aria-current");
+        }
+    });
+
+    // Centrar horizontalmente el botón activo
+    if (botonActivo) {
+
+        const rectBoton =
+            botonActivo.getBoundingClientRect();
+
+        const rectBarra =
+            barraRollos.getBoundingClientRect();
+
+        const diferencia =
+            (rectBoton.left + rectBoton.width / 2) -
+            (rectBarra.left + rectBarra.width / 2);
+
+        barraRollos.scrollTo({
+            left: barraRollos.scrollLeft + diferencia,
+            behavior: "smooth"
+        });
+    }
+};
 
 const actualizarActivos = () => {
-    const id =
-        decodeURIComponent(location.hash.slice(1)) || 'rollos';
 
-    document.querySelectorAll('.submenu-rollos a').forEach(enlace => {
-        enlace.classList.toggle(
-            'active',
-            enlace.getAttribute('href') === `#${id}`
-        );
+    if (!seccionRollos || !barraRollos) return;
+
+    // No actuar cuando estamos en otra categoría
+    if (getComputedStyle(seccionRollos).display === "none") {
+        return;
+    }
+
+    const limite = Math.min(
+        175,
+        Math.max(90, window.innerHeight * 0.25)
+    );
+
+    let subcategoria = "rollos";
+
+    // Detectar el último grupo cuyo inicio
+    // ya pasó la zona superior de la pantalla
+    for (const grupo of grupos) {
+
+        if (grupo.getBoundingClientRect().top <= limite) {
+            subcategoria = grupo.id;
+        } else {
+            break;
+        }
+    }
+
+    marcarSubcategoria(subcategoria);
+};
+
+const solicitarActualizacion = () => {
+
+    if (actualizacionPendiente) return;
+
+    actualizacionPendiente = true;
+
+    requestAnimationFrame(() => {
+        actualizacionPendiente = false;
+        actualizarActivos();
     });
 };
+
+// Cambiar automáticamente mientras bajamos o subimos
+window.addEventListener(
+    "scroll",
+    solicitarActualizacion,
+    { passive: true }
+);
+
+window.addEventListener("resize", solicitarActualizacion);
+
+window.addEventListener(
+    "hashchange",
+    solicitarActualizacion
+);
+
+window.addEventListener(
+    "popstate",
+    solicitarActualizacion
+);
+
+document.addEventListener("click", (evento) => {
+    if (evento.target.closest('a[href^="#"]')) {
+        solicitarActualizacion();
+    }
+});
 
 
         document.addEventListener('click', evento => {
