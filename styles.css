@@ -12885,3 +12885,257 @@ backdrop-filter: blur(10px);
     font-size: 16px;
     font-weight: 600;
 }
+
+/* ==========================================
+   OCULTAR NUMERACIÓN DE TODOS LOS APARTADOS
+   ANGUILA SUSHI
+   ========================================== */
+
+.numero-seccion {
+    display: none !important;
+}
+
+/* ==========================================
+   ANGUILA SUSHI - NUEVO ANUNCIO 2X1
+   FOTO ARRIBA / TEXTO ABAJO
+   ========================================== */
+
+#modal-promo-dia .promo-dia-contenido {
+    position: relative;
+
+    display: block !important;
+
+    width: min(360px, calc(100vw - 48px)) !important;
+    min-height: 0 !important;
+
+    padding: 0 !important;
+
+    background: #090909 !important;
+
+    border: 1px solid #e51b23 !important;
+    border-radius: 19px !important;
+
+    overflow: hidden !important;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+}
+
+/* Quitar el resplandor antiguo */
+
+#modal-promo-dia .promo-dia-contenido::before {
+    content: none !important;
+    display: none !important;
+}
+
+/* FOTOGRAFÍA */
+
+#modal-promo-dia .promo-2x1-foto {
+    position: relative;
+
+    width: 100%;
+    height: clamp(155px, 52vw, 205px);
+
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.30),
+            transparent 50%
+        ),
+        url("img/promo-2x1-rollos.webp");
+
+    height: 240px;
+background-position: center top;
+background-size: cover;
+
+/* Ocultar la marca pequeña sobre la fotografía */
+#modal-promo-dia .promo-2x1-marca {
+    display: none !important;
+}
+}
+
+/* Marca discreta sobre la fotografía */
+
+#modal-promo-dia .promo-2x1-marca {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+
+    color: white;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    text-shadow: 0 2px 8px #000;
+}
+
+#modal-promo-dia .promo-2x1-marca strong {
+    color: #ff3038;
+}
+
+/* PARTE INFERIOR NEGRA */
+
+#modal-promo-dia .promo-2x1-informacion {
+    padding: 18px 14px 21px;
+
+    background: #090909;
+    border-top: 2px solid #e51b23;
+
+    text-align: center;
+}
+
+/* PROMOCIÓN DEL DÍA */
+
+#modal-promo-dia .promo-dia-etiqueta {
+    display: block;
+
+    margin: 0 0 9px;
+
+    color: #cccccc;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+/* TÍTULO PRINCIPAL */
+
+#modal-promo-dia .promo-2x1-informacion h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+    margin: 0;
+
+    font-size: clamp(21px, 6vw, 31px) !important;
+    line-height: 1.15 !important;
+    font-weight: 900;
+
+    white-space: nowrap;
+}
+
+#modal-promo-dia .promo-2x1-numero {
+    color: #e51b23;
+}
+
+#modal-promo-dia .promo-2x1-texto {
+    color: white;
+}
+
+/* DETALLE ROJO INFERIOR */
+
+#modal-promo-dia .promo-2x1-linea {
+    width: 65px;
+    height: 3px;
+
+    margin: 14px auto 0;
+
+    background: #e51b23;
+    border-radius: 10px;
+}
+
+/* BOTÓN X: MISMA FUNCIÓN */
+
+#modal-promo-dia .cerrar-promo-dia {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+
+    z-index: 5;
+
+    width: 34px;
+    height: 34px;
+
+    color: white !important;
+    background: rgba(0, 0, 0, 0.75) !important;
+
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+}
+
+
+
+/* ==========================================
+   ANGUILA SUSHI - ANUNCIO 2X1
+   ========================================== */
+
+#modal-promo-dia .promo-dia-contenido {
+    box-sizing: border-box !important;
+
+    width: min(360px, calc(100vw - 48px)) !important;
+    min-height: 0 !important;
+    height: auto !important;
+
+    /* Proporción de la imagen original */
+    aspect-ratio: 1374 / 862 !important;
+
+    padding: 0 !important;
+    display: block !important;
+
+    background-image: url("img/promo-2x1-recortado.webp") !important;
+    background-position: center !important;
+    background-size: 100% 100% !important;
+    background-repeat: no-repeat !important;
+
+    border: none !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+}
+
+
+/* Ocultar los elementos anteriores del anuncio */
+
+#modal-promo-dia .promo-2x1-foto,
+#modal-promo-dia .promo-2x1-informacion {
+    display: none !important;
+}
+
+/* Eliminar el resplandor anterior */
+
+#modal-promo-dia .promo-dia-contenido::before {
+    display: none !important;
+}
+
+/* Mantener funcionando la X de cerrar.
+   La X visible ya viene dibujada en la imagen. */
+
+#modal-promo-dia .cerrar-promo-dia {
+    position: absolute !important;
+    top: 8% !important;
+    right: 6% !important;
+
+    width: 38px !important;
+    height: 38px !important;
+
+    opacity: 0 !important;
+    z-index: 20 !important;
+    cursor: pointer;
+}
+
+
+
+
+/* ==========================================
+   ANGUILA SUSHI - ANUNCIO 2X1 LIMPIO
+   ========================================== */
+
+#modal-promo-dia {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    filter: none !important;
+}
+
+#modal-promo-dia .promo-dia-contenido {
+    box-shadow: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    outline: none !important;
+}
+
+#modal-promo-dia .promo-dia-contenido::before,
+#modal-promo-dia .promo-dia-contenido::after {
+    content: none !important;
+    display: none !important;
+}

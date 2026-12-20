@@ -2426,6 +2426,7 @@ const temakisAlgaMenu = [
         precioDesde: 68,
         descripcion:
             "Cono de alga con queso Philadelphia, aguacate y proteína a elegir.",
+            imagen: "img/Temaki-Camaron.jpg",
         icono: "🍣",
         esRollo: false
     }
@@ -2813,6 +2814,7 @@ especialidadesBarra.splice(
         precio: 155,
         descripcion:
             "XF: Tocino frito, Philadelphia, salsa BBQ y cebollín. XD: Pollo a la plancha y aguacate.",
+            imagen: "img/Bacon.roll.png",
         esRollo: true
     }
 );
